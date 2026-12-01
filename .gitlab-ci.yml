@@ -412,7 +412,7 @@ deploy-prod-canary:
     # Set OVERRIDE_CORDON=<incident or exception link> to deploy during an approved freeze exception
     - node ./scripts/deploy/check-cordons.ts --environment prod
     - yarn build:bundle
-    - node ./scripts/deploy/mark-deployment.ts --env canary
+    - node ./scripts/deploy/mark-deployment.ts --env canary --datacenter root
     - node ./scripts/deploy/deploy.ts prod canary root
     - node ./scripts/deploy/upload-source-maps.ts canary root
 
